@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick'Pizza – Livraison Pizza Montpellier en 30 min</title>
+  <meta name="description" content="Pizzeria à Montpellier, livraison en moins de 30 minutes. Commandez en ligne vos pizzas artisanales." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ===================================================
+       CSS VARIABLES & RESET
+    =================================================== */
+    :root {
+      --rouge:    #D93025;
+      --rouge-l:  #F04438;
+      --orange:   #E8650A;
+      --orange-l: #F58A3B;
+      --jaune:    #F5C518;
+      --jaune-l:  #FFD84D;
+      --blanc:    #FFFDF8;
+      --creme:    #FFF7ED;
+      --gris-cl:  #F5F0E8;
+      --gris:     #9E9E9E;
+      --dark:     #1C1008;
+      --dark-2:   #2E1F0D;
+      --shadow:   0 4px 24px rgba(28,16,8,.10);
+      --shadow-lg:0 12px 48px rgba(28,16,8,.18);
+      --radius:   16px;
+      --radius-sm:10px;
+      --transition: .25s ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--blanc);
+      color: var(--dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+    a  { text-decoration: none; color: inherit; }
+
+    h1,h2,h3,h4 {
+      font-family: 'Playfair Display', serif;
+      line-height: 1.15;
+    }
+
+    .container {
+      width: min(100%, 1200px);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+      border: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--rouge) 0%, var(--orange) 100%);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(217,48,37,.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(217,48,37,.45); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--rouge);
+      border: 2px solid var(--rouge);
+    }
+    .btn-outline:hover { background: var(--rouge); color: #fff; transform: translateY(-2px); }
+
+    .btn-add {
+      background: linear-gradient(135deg, var(--orange) 0%, var(--jaune) 100%);
+      color: var(--dark);
+      font-weight: 700;
+      padding: 10px 20px;
+      font-size: .9rem;
+      border-radius: 50px;
+      box-shadow: 0 2px 12px rgba(232,101,10,.25);
+    }
+    .btn-add:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 6px 20px rgba(232,101,10,.4); }
+
+    /* Badge */
+    .badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 50px;
+      font-size: .8rem;
+      font-weight: 600;
+    }
+    .badge-hot { background: var(--rouge-l); color: #fff; }
+    .badge-new { background: var(--jaune); color: var(--dark); }
+    .badge-promo { background: var(--orange); color: #fff; }
+
+    /* Section title */
+    .section-label {
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      color: var(--dark);
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      color: var(--gris);
+      font-size: 1.05rem;
+      max-width: 540px;
+    }
+
+    /* ===================================================
+       HEADER / NAV
+    =================================================== */
+    #header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(255,253,248,.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(245,197,24,.18);
+      transition: box-shadow var(--transition);
+    }
+    #header.scrolled { box-shadow: var(--shadow); }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--rouge) 0%, var(--orange) 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--dark);
+    }
+    .logo-text span { color: var(--rouge); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+    .nav-links a {
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-weight: 500;
+      transition: background var(--transition), color var(--transition);
+      font-size: .95rem;
+    }
+    .nav-links a:hover { background: var(--creme); color: var(--rouge); }
+
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+
+    /* Panier button */
+    .cart-btn {
+      position: relative;
+      background: var(--dark);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: .9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .cart-btn:hover { background: var(--dark-2); transform: translateY(-1px); }
+    .cart-count {
+      position: absolute;
+      top: -6px; right: -6px;
+      background: var(--rouge);
+      color: #fff;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      font-size: .7rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .2s;
+    }
+    .cart-count.pop { animation: popBadge .3s ease; }
+
+    @keyframes popBadge {
+      0%   { transform: scale(1); }
+      50%  { transform: scale(1.5); }
+      100% { transform: scale(1); }
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--dark);
+      border-radius: 2px;
+      transition: transform .3s, opacity .3s;
+    }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 16px 24px 24px;
+      background: var(--blanc);
+      border-top: 1px solid var(--gris-cl);
+    }
+    .mobile-nav a {
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      transition: background var(--transition);
+    }
+    .mobile-nav a:hover { background: var(--creme); }
+
+    @media (max-width: 768px) {
+      .nav-links, .btn-outline { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    /* ===================================================
+       HERO
+    =================================================== */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(150deg, #fff8ee 0%, #fff3e0 50%, #ffe8cc 100%);
+      display: flex;
+      align-items: center;
+      padding-top: 72px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative circles */
+    #hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(245,197,24,.18) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      border-radius: 50%;
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(217,48,37,.08) 0%, transparent 70%);
+      bottom: -50px; left: -50px;
+      border-radius: 50%;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 48px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,.9);
+      border: 1px solid rgba(245,197,24,.4);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--orange);
+      margin-bottom: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      color: var(--dark);
+      margin-bottom: 20px;
+    }
+    .hero-title .accent { color: var(--rouge); }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: #6b5b44;
+      margin-bottom: 32px;
+      max-width: 480px;
+    }
+
+    .hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 48px;
+      flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--rouge);
+      display: block;
+    }
+    .stat-label { font-size: .85rem; color: var(--gris); font-weight: 500; }
+
+    /* Pizza image (emoji-based) */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    .pizza-circle {
+      width: clamp(280px, 42vw, 480px);
+      height: clamp(280px, 42vw, 480px);
+      background: linear-gradient(135deg, var(--jaune-l) 0%, var(--orange-l) 60%, var(--rouge-l) 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(7rem, 15vw, 14rem);
+      box-shadow: 0 20px 80px rgba(217,48,37,.3), 0 0 0 20px rgba(245,197,24,.15);
+      animation: float 4s ease-in-out infinite;
+      position: relative;
+      z-index: 1;
+    }
+    .floating-tag {
+      position: absolute;
+      background: #fff;
+      border-radius: 50px;
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: .9rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      animation: floatTag 3s ease-in-out infinite;
+    }
+    .ft-top  { top: 5%; right: -5%; animation-delay: 0s; }
+    .ft-bot  { bottom: 15%; left: -8%; animation-delay: 1.5s; }
+    .ft-mid  { top: 50%; right: -12%; transform: translateY(-50%); animation-delay: .8s; }
+
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-20px)} }
+    @keyframes floatTag { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-desc { margin: 0 auto 32px; }
+      .hero-actions { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-visual { order: -1; }
+      .ft-top { top: 0; right: 0; }
+      .ft-bot { bottom: 0; left: 0; }
+      .ft-mid { right: -5%; }
+    }
+
+    /* ===================================================
+       AVANTAGES
+    =================================================== */
+    #avantages {
+      padding: 96px 0;
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+    }
+    #avantages::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='rgba(255,255,255,.04)'/%3E%3C/svg%3E") repeat;
+    }
+
+    .avantages-inner { position: relative; z-index: 1; }
+    .avantages-header { text-align: center; margin-bottom: 64px; }
+    .avantages-header .section-label { color: var(--jaune); }
+    .avantages-header .section-title { color: #fff; }
+    .avantages-header .section-sub { color: rgba(255,255,255,.5); margin: 0 auto; }
+
+    .avantages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .avantage-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      text-align: center;
+      transition: background var(--transition), transform var(--transition), border-color var(--transition);
+    }
+    .avantage-card:hover {
+      background: rgba(255,255,255,.09);
+      transform: translateY(-6px);
+      border-color: rgba(245,197,24,.3);
+    }
+    .avantage-icon {
+      width: 72px; height: 72px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 20px;
+    }
+    .icon-rouge  { background: rgba(217,48,37,.2); }
+    .icon-orange { background: rgba(232,101,10,.2); }
+    .icon-jaune  { background: rgba(245,197,24,.2); }
+    .icon-green  { background: rgba(34,197,94,.15); }
+
+    .avantage-card h3 {
+      color: #fff;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+    .avantage-card p {
+      color: rgba(255,255,255,.5);
+      font-size: .95rem;
+    }
+
+    /* ===================================================
+       MENU
+    =================================================== */
+    #menu {
+      padding: 96px 0;
+      background: var(--blanc);
+    }
+    .menu-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 10px 22px;
+      border-radius: 50px;
+      border: 2px solid var(--gris-cl);
+      background: transparent;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: .9rem;
+      cursor: pointer;
+      color: var(--dark);
+      transition: all var(--transition);
+    }
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--rouge);
+      border-color: var(--rouge);
+      color: #fff;
+    }
+
+    .pizza-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    .pizza-card {
+      background: var(--blanc);
+      border: 1px solid var(--gris-cl);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+      position: relative;
+    }
+    .pizza-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .pizza-img {
+      background: linear-gradient(135deg, var(--jaune-l) 0%, var(--orange-l) 100%);
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .pizza-img::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 30px;
+      background: var(--blanc);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+
+    .pizza-badge-pos {
+      position: absolute;
+      top: 12px; left: 12px;
+      z-index: 2;
+    }
+
+    .pizza-body { padding: 20px; }
+    .pizza-name { font-size: 1.15rem; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+    .pizza-desc { font-size: .88rem; color: var(--gris); margin-bottom: 16px; line-height: 1.5; }
+
+    .pizza-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pizza-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--rouge);
+    }
+
+    .size-select {
+      font-family: 'DM Sans', sans-serif;
+      font-size: .85rem;
+      padding: 6px 12px;
+      border: 1.5px solid var(--gris-cl);
+      border-radius: 8px;
+      background: var(--blanc);
+      cursor: pointer;
+      margin-bottom: 12px;
+      color: var(--dark);
+      transition: border-color var(--transition);
+    }
+    .size-select:focus { outline: none; border-color: var(--orange); }
+
+    /* ===================================================
+       PANIER DRAWER
+    =================================================== */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(28,16,8,.45);
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s;
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      width: min(420px, 100vw);
+      background: var(--blanc);
+      z-index: 2001;
+      transform: translateX(100%);
+      transition: transform .35s cubic-bezier(.4,0,.2,1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -8px 0 48px rgba(28,16,8,.2);
+    }
+    .cart-drawer.open { transform: translateX(0); }
+
+    .cart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px;
+      border-bottom: 1px solid var(--gris-cl);
+    }
+    .cart-header h3 { font-size: 1.2rem; }
+
+    .close-btn {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--gris-cl);
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition);
+    }
+    .close-btn:hover { background: var(--rouge); color: #fff; }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+    }
+    .cart-empty {
+      text-align: center;
+      padding: 64px 24px;
+      color: var(--gris);
+    }
+    .cart-empty span { font-size: 4rem; display: block; margin-bottom: 16px; }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      background: var(--creme);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      animation: slideIn .25s ease;
+    }
+    @keyframes slideIn { from { opacity:0; transform:translateX(20px); } to { opacity:1; transform:none; } }
+
+    .cart-item-icon { font-size: 2.2rem; flex-shrink: 0; }
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-weight: 700; font-size: .95rem; }
+    .cart-item-size { font-size: .8rem; color: var(--gris); }
+    .cart-item-price { font-weight: 700; color: var(--rouge); }
+
+    .qty-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .qty-btn {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gris-cl);
+      background: #fff;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      transition: all var(--transition);
+    }
+    .qty-btn:hover { background: var(--rouge); color: #fff; border-color: var(--rouge); }
+    .qty-num { font-weight: 700; min-width: 20px; text-align: center; }
+
+    .cart-footer {
+      padding: 20px 24px;
+      border-top: 1px solid var(--gris-cl);
+    }
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .cart-total-label { font-weight: 600; color: var(--gris); font-size: .9rem; }
+    .cart-total-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--rouge);
+    }
+    .delivery-note { font-size: .8rem; color: var(--gris); margin-bottom: 16px; }
+    .free-del { color: #22c55e; font-weight: 600; }
+    .btn-order { width: 100%; justify-content: center; font-size: 1rem; padding: 16px; }
+
+    /* ===================================================
+       COMMANDER (section)
+    =================================================== */
+    #commander {
+      padding: 96px 0;
+      background: var(--creme);
+    }
+    .commander-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .commander-info h2 { margin-bottom: 16px; }
+    .commander-info p { color: var(--gris); margin-bottom: 32px; }
+
+    .timer-box {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .timer-icon {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, var(--rouge), var(--orange));
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+    .timer-text strong { display: block; font-size: 1.1rem; color: var(--dark); }
+    .timer-text span { font-size: .85rem; color: var(--gris); }
+
+    .promo-box {
+      background: linear-gradient(135deg, var(--rouge) 0%, var(--orange) 100%);
+      border-radius: var(--radius);
+      padding: 28px;
+      color: #fff;
+    }
+    .promo-box h4 { font-size: 1.1rem; margin-bottom: 8px; }
+    .promo-code {
+      background: rgba(255,255,255,.2);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      display: inline-block;
+      margin-top: 8px;
+    }
+
+    /* Zone commande rapide */
+    .quick-order {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+    .quick-order h3 { margin-bottom: 24px; font-size: 1.3rem; }
+
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-size: .85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--dark);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--gris-cl);
+      border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .95rem;
+      background: var(--blanc);
+      transition: border-color var(--transition);
+      color: var(--dark);
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--orange);
+    }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    @media (max-width: 900px) {
+      .commander-inner { grid-template-columns: 1fr; }
+    }
+
+    /* ===================================================
+       FIDÉLITÉ
+    =================================================== */
+    #fidelite {
+      padding: 96px 0;
+      background: var(--blanc);
+    }
+    .fidelite-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .fidelite-text p { color: var(--gris); margin-bottom: 24px; }
+
+    .reward-steps { list-style: none; margin-bottom: 32px; }
+    .reward-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--gris-cl);
+    }
+    .reward-steps li:last-child { border: none; }
+    .step-num {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, var(--rouge), var(--orange));
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: .85rem;
+      flex-shrink: 0;
+    }
+    .step-text strong { display: block; font-weight: 600; color: var(--dark); }
+    .step-text span { font-size: .85rem; color: var(--gris); }
+
+    /* Carte fidélité */
+    .loyalty-card {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark-2) 100%);
+      border-radius: 20px;
+      padding: 32px;
+      color: #fff;
+      box-shadow: 0 20px 60px rgba(28,16,8,.3);
+      position: relative;
+      overflow: hidden;
+    }
+    .loyalty-card::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(245,197,24,.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .loyalty-card::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: -40px;
+      width: 160px; height: 160px;
+      background: radial-gradient(circle, rgba(217,48,37,.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+      position: relative; z-index: 1;
+    }
+    .card-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 900;
+    }
+    .card-logo span { color: var(--jaune); }
+    .card-level {
+      background: rgba(245,197,24,.2);
+      border: 1px solid rgba(245,197,24,.3);
+      padding: 4px 14px;
+      border-radius: 50px;
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--jaune);
+    }
+
+    .card-name {
+      font-size: 1rem;
+      opacity: .6;
+      margin-bottom: 4px;
+      position: relative; z-index: 1;
+    }
+    .card-holder {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      position: relative; z-index: 1;
+    }
+
+    .stamp-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+      position: relative; z-index: 1;
+    }
+    .stamp {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: transform .2s, border-color .2s;
+    }
+    .stamp.filled { border-color: var(--jaune); background: rgba(245,197,24,.15); }
+    .stamp:hover { transform: scale(1.1); }
+
+    .card-progress {
+      position: relative; z-index: 1;
+    }
+    .prog-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: .8rem;
+      opacity: .6;
+      margin-bottom: 8px;
+    }
+    .prog-bar {
+      height: 6px;
+      background: rgba(255,255,255,.15);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--orange), var(--jaune));
+      border-radius: 3px;
+      transition: width .8s ease;
+    }
+
+    @media (max-width: 900px) {
+      .fidelite-inner { grid-template-columns: 1fr; }
+    }
+
+    /* ===================================================
+       CONTACT
+    =================================================== */
+    #contact {
+      padding: 96px 0;
+      background: var(--gris-cl);
+    }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .contact-info h2 { margin-bottom: 16px; }
+    .contact-info p { color: var(--gris); margin-bottom: 32px; }
+
+    .contact-details { display: flex; flex-direction: column; gap: 20px; }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: #fff;
+      padding: 20px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .contact-item-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--rouge), var(--orange));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .contact-item-text strong { display: block; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+    .contact-item-text span { color: var(--gris); font-size: .9rem; }
+
+    .contact-form {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 36px;
+      box-shadow: var(--shadow);
+    }
+    .contact-form h3 { margin-bottom: 24px; font-size: 1.3rem; }
+
+    @media (max-width: 900px) {
+      .contact-inner { grid-template-columns: 1fr; }
+    }
+
+    /* ===================================================
+       FOOTER
+    =================================================== */
+    #footer {
+      background: var(--dark);
+      padding: 64px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand p {
+      color: rgba(255,255,255,.45);
+      font-size: .9rem;
+      margin-top: 16px;
+      margin-bottom: 24px;
+      max-width: 280px;
+    }
+    .social-links { display: flex; gap: 12px; }
+    .social-btn {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: background var(--transition), transform var(--transition);
+      cursor: pointer;
+    }
+    .social-btn:hover { background: var(--rouge); transform: translateY(-3px); }
+
+    .footer-col h4 {
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: .9rem;
+      margin-bottom: 16px;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a {
+      color: rgba(255,255,255,.45);
+      font-size: .9rem;
+      transition: color var(--transition);
+    }
+    .footer-col ul a:hover { color: var(--orange); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p { color: rgba(255,255,255,.3); font-size: .85rem; }
+    .footer-bottom-links { display: flex; gap: 20px; }
+    .footer-bottom-links a { color: rgba(255,255,255,.3); font-size: .85rem; transition: color var(--transition); }
+    .footer-bottom-links a:hover { color: var(--orange); }
+
+    @media (max-width: 900px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 540px) {
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ===================================================
+       TOAST NOTIFICATION
+    =================================================== */
+    .toast-container {
+      position: fixed;
+      bottom: 24px; left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+    .toast {
+      background: var(--dark);
+      color: #fff;
+      padding: 14px 24px;
+      border-radius: 50px;
+      font-size: .9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-lg);
+      animation: toastIn .3s ease;
+    }
+    .toast.remove { animation: toastOut .3s ease forwards; }
+    @keyframes toastIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:none; } }
+    @keyframes toastOut { from { opacity:1; transform:none; } to { opacity:0; transform:translateY(20px); } }
+
+    /* ===================================================
+       MODAL COMMANDE
+    =================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(28,16,8,.6);
+      z-index: 3000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+    .modal {
+      background: #fff;
+      border-radius: 24px;
+      padding: 48px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      transform: scale(.9);
+      transition: transform .3s;
+    }
+    .modal-overlay.open .modal { transform: scale(1); }
+    .modal-icon { font-size: 4rem; margin-bottom: 16px; }
+    .modal h3 { font-size: 1.8rem; margin-bottom: 12px; }
+    .modal p { color: var(--gris); margin-bottom: 28px; }
+    .modal-timer {
+      font-size: 3rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      color: var(--rouge);
+      margin-bottom: 8px;
+    }
+    .modal-timer-label { font-size: .85rem; color: var(--gris); margin-bottom: 28px; }
+
+    /* Scroll animations */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<header id="header">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="#" class="logo" aria-label="Quick'Pizza Montpellier">
+        <div class="logo-icon">🍕</div>
+        <span class="logo-text">Quick'<span>Pizza</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#hero">Accueil</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#commander">Commander</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn btn-outline" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+          Voir le menu
+        </button>
+        <button class="cart-btn" id="cartBtn" onclick="toggleCart()" aria-label="Ouvrir le panier">
+          🛒 Panier
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMobileNav()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#hero"      onclick="toggleMobileNav()">🏠 Accueil</a>
+      <a href="#menu"      onclick="toggleMobileNav()">🍕 Menu</a>
+      <a href="#commander" onclick="toggleMobileNav()">🛒 Commander</a>
+      <a href="#fidelite"  onclick="toggleMobileNav()">⭐ Fidélité</a>
+      <a href="#contact"   onclick="toggleMobileNav()">📍 Contact</a>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== HERO ==================== -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <!-- Texte -->
+      <div class="hero-content fade-up">
+        <div class="hero-badge">⚡ Livraison express Montpellier</div>
+        <h1 class="hero-title">
+          Livré en moins de<br>
+          <span class="accent">30 minutes</span> 🍕
+        </h1>
+        <p class="hero-desc">
+          Des pizzas artisanales préparées avec des ingrédients frais,
+          cuites au feu de bois et livrées chaud devant votre porte.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+            🍕 Commander maintenant
+          </button>
+          <button class="btn btn-outline" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+            Voir le menu
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-num">4.9★</span>
+            <span class="stat-label">Note Google</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">12k+</span>
+            <span class="stat-label">Commandes/mois</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">&lt;30'</span>
+            <span class="stat-label">Délai garanti</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visuel -->
+      <div class="hero-visual fade-up" style="animation-delay:.2s">
+        <div class="pizza-circle" role="img" aria-label="Pizza délicieuse">🍕</div>
+        <div class="floating-tag ft-top">⚡ 25 min</div>
+        <div class="floating-tag ft-mid">🔥 Feu de bois</div>
+        <div class="floating-tag ft-bot">⭐ 4.9/5</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== AVANTAGES ==================== -->
+<section id="avantages">
+  <div class="container avantages-inner">
+    <div class="avantages-header fade-up">
+      <div class="section-label">Pourquoi choisir Quick'Pizza ?</div>
+      <h2 class="section-title">La pizza parfaite,<br>à chaque commande</h2>
+      <p class="section-sub">Nous combinons tradition italienne et efficacité moderne pour vous offrir la meilleure expérience pizzeria de Montpellier.</p>
+    </div>
+    <div class="avantages-grid">
+      <div class="avantage-card fade-up">
+        <div class="avantage-icon icon-rouge">⚡</div>
+        <h3>Livraison en 30 min</h3>
+        <p>Garantie satisfait ou remboursé. Notre équipe de livreurs dédiés couvre tout Montpellier et ses alentours.</p>
+      </div>
+      <div class="avantage-card fade-up" style="transition-delay:.1s">
+        <div class="avantage-icon icon-orange">🔥</div>
+        <h3>Four à bois artisanal</h3>
+        <p>Toutes nos pizzas sont cuites dans notre four à bois à 400°C pour une pâte croustillante et des saveurs authentiques.</p>
+      </div>
+      <div class="avantage-card fade-up" style="transition-delay:.2s">
+        <div class="avantage-icon icon-jaune">🌿</div>
+        <h3>Ingrédients frais</h3>
+        <p>Nous sélectionnons chaque jour les meilleurs produits locaux. Tomates, mozzarella DOP, charcuterie italienne premium.</p>
+      </div>
+      <div class="avantage-card fade-up" style="transition-delay:.3s">
+        <div class="avantage-icon icon-green">🎁</div>
+        <h3>Promos exclusives</h3>
+        <p>Happy Hour de 18h à 20h avec 20% de réduction, pizza offerte à la 10ème commande, et des offres fidélité régulières.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MENU ==================== -->
+<section id="menu">
+  <div class="container">
+    <div class="menu-header fade-up">
+      <div class="section-label">Notre carte</div>
+      <h2 class="section-title">Nos pizzas artisanales</h2>
+      <p class="section-sub" style="margin:0 auto">Pâtes fraîches maison, garnitures généreuses, cuisson au feu de bois.</p>
+    </div>
+    <div class="menu-tabs">
+      <button class="tab-btn active" data-cat="all">Toutes</button>
+      <button class="tab-btn" data-cat="classique">Classiques</button>
+      <button class="tab-btn" data-cat="speciale">Spéciales</button>
+      <button class="tab-btn" data-cat="vege">Végétariennes</button>
+    </div>
+    <div class="pizza-grid" id="pizzaGrid"></div>
+  </div>
+</section>
+
+<!-- ==================== COMMANDER ==================== -->
+<section id="commander">
+  <div class="container">
+    <div class="commander-inner">
+      <!-- Infos -->
+      <div class="commander-info fade-up">
+        <div class="section-label">Commande rapide</div>
+        <h2 class="section-title">Livré chaud, vite et bien 🚴</h2>
+        <p>Remplissez votre adresse et votre commande sera en route en quelques minutes. Paiement en ligne ou à la livraison.</p>
+
+        <div class="timer-box">
+          <div class="timer-icon">⏱️</div>
+          <div class="timer-text">
+            <strong>Délai moyen ce soir : <span id="livreDelai">22 min</span></strong>
+            <span>Basé sur les commandes en cours dans votre quartier</span>
+          </div>
+        </div>
+
+        <div class="promo-box">
+          <h4>🎉 Offre du moment</h4>
+          <p style="margin-bottom:8px;opacity:.85;font-size:.9rem">-15% sur votre 1ère commande en ligne</p>
+          <div class="promo-code">QUICK15</div>
+        </div>
+      </div>
+
+      <!-- Formulaire -->
+      <div class="quick-order fade-up" style="transition-delay:.15s">
+        <h3>📋 Finalisez votre commande</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Prénom</label>
+            <input type="text" id="f-prenom" placeholder="Jean" />
+          </div>
+          <div class="form-group">
+            <label>Nom</label>
+            <input type="text" id="f-nom" placeholder="Dupont" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Adresse de livraison</label>
+          <input type="text" id="f-adresse" placeholder="12 Rue de la Paix, Montpellier" />
+        </div>
+        <div class="form-group">
+          <label>Téléphone</label>
+          <input type="tel" id="f-tel" placeholder="06 12 34 56 78" />
+        </div>
+        <div class="form-group">
+          <label>Code promo (optionnel)</label>
+          <input type="text" id="f-promo" placeholder="QUICK15" />
+        </div>
+        <div class="form-group">
+          <label>Mode de paiement</label>
+          <select id="f-paiement">
+            <option>💳 Carte bancaire en ligne</option>
+            <option>💵 Espèces à la livraison</option>
+            <option>📱 PayPal</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Instructions (optionnel)</label>
+          <textarea id="f-instructions" placeholder="Code interphone, étage, allergies..."></textarea>
+        </div>
+        <button class="btn btn-primary btn-order" onclick="passerCommande()">
+          🚀 Passer la commande
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FIDÉLITÉ ==================== -->
+<section id="fidelite">
+  <div class="container">
+    <div class="fidelite-inner">
+      <!-- Texte -->
+      <div class="fidelite-text fade-up">
+        <div class="section-label">Programme fidélité</div>
+        <h2 class="section-title">Commandez, cumulez, savourez ⭐</h2>
+        <p>Chaque pizza achetée vous rapproche d'une récompense. Rejoignez plus de 8 000 membres Quick'Club à Montpellier.</p>
+        <ul class="reward-steps">
+          <li>
+            <div class="step-num">1</div>
+            <div class="step-text">
+              <strong>Créez votre compte</strong>
+              <span>Inscription gratuite en 30 secondes</span>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div class="step-text">
+              <strong>Commandez en ligne</strong>
+              <span>Chaque pizza = 1 tampon sur votre carte</span>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">3</div>
+            <div class="step-text">
+              <strong>Atteignez 10 tampons</strong>
+              <span>Et recevez une pizza au choix totalement gratuite</span>
+            </div>
+          </li>
+          <li>
+            <div class="step-num">4</div>
+            <div class="step-text">
+              <strong>Débloquez des statuts</strong>
+              <span>Bronze, Argent, Or — et des avantages exclusifs</span>
+            </div>
+          </li>
+        </ul>
+        <button class="btn btn-primary" onclick="showToast('Inscription au Quick\\'Club à venir !','🎉')">Rejoindre le Quick'Club</button>
+      </div>
+
+      <!-- Carte -->
+      <div class="fade-up" style="transition-delay:.2s">
+        <div class="loyalty-card">
+          <div class="card-top">
+            <div class="card-logo">Quick'<span>Club</span></div>
+            <div class="card-level">🥉 Bronze</div>
+          </div>
+          <div class="card-name">Membre</div>
+          <div class="card-holder">Marie Leblanc</div>
+          <div class="stamp-grid" id="stampGrid"></div>
+          <div class="card-progress">
+            <div class="prog-label">
+              <span>7 / 10 tampons</span>
+              <span>3 restants pour pizza offerte 🎁</span>
+            </div>
+            <div class="prog-bar">
+              <div class="prog-fill" id="progFill" style="width:70%"></div>
+            </div>
+          </div>
+        </div>
+        <p style="text-align:center;margin-top:16px;font-size:.85rem;color:var(--gris)">
+          👆 Cliquez sur les tampons pour les remplir !
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <!-- Infos -->
+      <div class="contact-info fade-up">
+        <div class="section-label">Nous trouver</div>
+        <h2 class="section-title">Parlons pizza 🍕</h2>
+        <p>Une question, une réclamation ou juste envie de papoter pâte ? Notre équipe est là pour vous.</p>
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div class="contact-item-text">
+              <strong>Adresse</strong>
+              <span>14 Rue de la Loge, 34000 Montpellier<br>Quartier Comédie</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div class="contact-item-text">
+              <strong>Téléphone</strong>
+              <span><a href="tel:+33467123456">04 67 12 34 56</a></span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">⏰</div>
+            <div class="contact-item-text">
+              <strong>Horaires</strong>
+              <span>Lun–Jeu : 11h–23h<br>Ven–Dim : 11h–00h30</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">✉️</div>
+            <div class="contact-item-text">
+              <strong>Email</strong>
+              <span>bonjour@quickpizza-montpellier.fr</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulaire -->
+      <div class="contact-form fade-up" style="transition-delay:.15s">
+        <h3>Envoyer un message</h3>
+        <div class="form-group">
+          <label>Votre nom</label>
+          <input type="text" id="c-nom" placeholder="Jean Dupont" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="c-email" placeholder="jean@email.com" />
+        </div>
+        <div class="form-group">
+          <label>Sujet</label>
+          <select id="c-sujet">
+            <option>Question sur une commande</option>
+            <option>Réclamation / Problème</option>
+            <option>Partenariat</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="c-msg" rows="5" placeholder="Dites-nous tout..."></textarea>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="envoyerMessage()">
+          📨 Envoyer le message
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon">🍕</div>
+          <span class="logo-text" style="color:#fff">Quick'<span>Pizza</span></span>
+        </div>
+        <p>La meilleure pizzeria de Montpellier, livrée en moins de 30 minutes. Artisanal, frais, rapide.</p>
+        <div class="social-links">
+          <div class="social-btn" title="Instagram">📸</div>
+          <div class="social-btn" title="Facebook">👍</div>
+          <div class="social-btn" title="TikTok">🎵</div>
+          <div class="social-btn" title="WhatsApp">💬</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#menu">Pizzas classiques</a></li>
+          <li><a href="#menu">Pizzas spéciales</a></li>
+          <li><a href="#menu">Végétariennes</a></li>
+          <li><a href="#menu">Desserts</a></li>
+          <li><a href="#menu">Boissons</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#commander">Commander en ligne</a></li>
+          <li><a href="#fidelite">Programme fidélité</a></li>
+          <li><a href="#">Click & Collect</a></li>
+          <li><a href="#">Commande pro</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Informations</h4>
+        <ul>
+          <li><a href="#">Mentions légales</a></li>
+          <li><a href="#">Politique de confidentialité</a></li>
+          <li><a href="#">CGV</a></li>
+          <li><a href="#">Allergènes</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Quick'Pizza Montpellier — Tous droits réservés</p>
+      <div class="footer-bottom-links">
+        <a href="#">Mentions légales</a>
+        <a href="#">CGV</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== CART DRAWER ==================== -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>🛒 Mon panier</h3>
+    <button class="close-btn" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <span>🍕</span>
+      <p>Votre panier est vide</p>
+      <p style="font-size:.85rem;margin-top:8px">Ajoutez des pizzas depuis le menu !</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span class="cart-total-label">Sous-total</span>
+      <span class="cart-total-amount" id="cartTotal">0,00 €</span>
+    </div>
+    <p class="delivery-note">
+      Livraison : <span class="free-del" id="deliveryStatus">Gratuite dès 20€</span>
+    </p>
+    <button class="btn btn-primary btn-order" onclick="ouvrirModal()">
+      🚀 Commander — <span id="cartTotalBtn">0,00 €</span>
+    </button>
+  </div>
+</div>
+
+<!-- ==================== MODAL CONFIRMATION ==================== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-icon">🎉</div>
+    <h3>Commande confirmée !</h3>
+    <p>Votre pizza est en train d'être préparée dans notre cuisine. Nos cuisiniers s'activent pour vous !</p>
+    <div class="modal-timer" id="modalCountdown">28:00</div>
+    <div class="modal-timer-label">⏳ Temps estimé de livraison</div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="fermerModal()">
+      Super, j'attends ! 🍕
+    </button>
+  </div>
+</div>
+
+<!-- ==================== TOAST CONTAINER ==================== -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+/* =====================================================
+   DONNÉES DES PIZZAS
+===================================================== */
+const pizzas = [
+  {
+    id: 1, cat: 'classique', emoji: '🍕', nom: 'Margherita',
+    desc: 'Sauce tomate San Marzano, mozzarella fior di latte, basilic frais.',
+    prix: { S: 9.90, M: 12.90, L: 16.90 }, badge: null
+  },
+  {
+    id: 2, cat: 'classique', emoji: '🧅', nom: 'Reine',
+    desc: 'Sauce tomate, jambon blanc, champignons de Paris, mozzarella.',
+    prix: { S: 10.90, M: 13.90, L: 17.90 }, badge: { txt: '❤️ Best-seller', cls: 'badge-hot' }
+  },
+  {
+    id: 3, cat: 'speciale', emoji: '🌶️', nom: 'Diavola',
+    desc: 'Sauce tomate épicée, salami piquant, nduja calabrais, mozzarella fumée.',
+    prix: { S: 12.90, M: 15.90, L: 19.90 }, badge: { txt: '🔥 Piquante', cls: 'badge-hot' }
+  },
+  {
+    id: 4, cat: 'speciale', emoji: '🥓', nom: 'Montana',
+    desc: 'Crème fraîche, lardons fumés, champignons, oignons caramélisés, emmental.',
+    prix: { S: 12.90, M: 15.90, L: 19.90 }, badge: null
+  },
+  {
+    id: 5, cat: 'vege', emoji: '🥦', nom: 'Veggie Royale',
+    desc: 'Sauce pesto, courgettes grillées, poivrons, roquette, parmesan, mozzarella.',
+    prix: { S: 11.90, M: 14.90, L: 18.90 }, badge: { txt: '🌿 Végé', cls: 'badge-new' }
+  },
+  {
+    id: 6, cat: 'speciale', emoji: '🦐', nom: 'Méditerranée',
+    desc: 'Crème fraîche, crevettes royales, tomates cerises, ail, persil, citron.',
+    prix: { S: 14.90, M: 18.90, L: 23.90 }, badge: { txt: '🆕 Nouveau', cls: 'badge-new' }
+  },
+  {
+    id: 7, cat: 'classique', emoji: '🍖', nom: 'Quattro Carni',
+    desc: 'Sauce tomate, jambon cru, chorizo, merguez, poulet grillé, mozzarella.',
+    prix: { S: 13.90, M: 16.90, L: 21.90 }, badge: { txt: '🔥 Populaire', cls: 'badge-promo' }
+  },
+  {
+    id: 8, cat: 'vege', emoji: '🧀', nom: 'Quattro Formaggi',
+    desc: 'Crème fraîche, mozzarella, gorgonzola, chèvre, parmesan affiné.',
+    prix: { S: 12.90, M: 15.90, L: 19.90 }, badge: null
+  },
+  {
+    id: 9, cat: 'speciale', emoji: '🥑', nom: 'Californienne',
+    desc: 'Sauce tomate, poulet BBQ, avocat, tomates cerises, sauce ranch, mozzarella.',
+    prix: { S: 13.90, M: 16.90, L: 20.90 }, badge: { txt: '⭐ Nouveau', cls: 'badge-new' }
+  }
+];
+
+/* =====================================================
+   PANIER
+===================================================== */
+let cart = [];
+let currentCat = 'all';
+
+function getCartTotal() {
+  return cart.reduce((sum, i) => sum + i.prix * i.qty, 0);
+}
+function getCartCount() {
+  return cart.reduce((sum, i) => sum + i.qty, 0);
+}
+
+function updateCartUI() {
+  const count = getCartCount();
+  const total = getCartTotal();
+  const countEl = document.getElementById('cartCount');
+  const totalEl = document.getElementById('cartTotal');
+  const totalBtn = document.getElementById('cartTotalBtn');
+  const delStatus = document.getElementById('deliveryStatus');
+
+  countEl.textContent = count;
+  totalEl.textContent = fmt(total);
+  if (totalBtn) totalBtn.textContent = fmt(total);
+
+  if (delStatus) {
+    if (total >= 20) {
+      delStatus.textContent = '✅ Livraison gratuite';
+      delStatus.style.color = '#22c55e';
+    } else {
+      const reste = 20 - total;
+      delStatus.textContent = `Encore ${fmt(reste)} pour la livraison gratuite`;
+      delStatus.style.color = 'var(--gris)';
+    }
+  }
+
+  // Pop animation
+  countEl.classList.remove('pop');
+  void countEl.offsetWidth;
+  countEl.classList.add('pop');
+
+  renderCartItems();
+}
+
+function renderCartItems() {
+  const el = document.getElementById('cartItems');
+  if (!el) return;
+  if (cart.length === 0) {
+    el.innerHTML = `<div class="cart-empty">
+      <span>🍕</span>
+      <p>Votre panier est vide</p>
+      <p style="font-size:.85rem;margin-top:8px">Ajoutez des pizzas depuis le menu !</p>
+    </div>`;
+    return;
+  }
+  el.innerHTML = cart.map(item => `
+    <div class="cart-item" id="item-${item.id}-${item.size}">
+      <div class="cart-item-icon">${item.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.nom}</div>
+        <div class="cart-item-size">Taille ${item.size}</div>
+      </div>
+      <div class="qty-ctrl">
+        <button class="qty-btn" onclick="changeQty(${item.id},'${item.size}',-1)">−</button>
+        <span class="qty-num">${item.qty}</span>
+        <button class="qty-btn" onclick="changeQty(${item.id},'${item.size}',1)">+</button>
+      </div>
+      <div class="cart-item-price">${fmt(item.prix * item.qty)}</div>
+    </div>
+  `).join('');
+}
+
+function changeQty(id, size, delta) {
+  const idx = cart.findIndex(i => i.id === id && i.size === size);
+  if (idx === -1) return;
+  cart[idx].qty += delta;
+  if (cart[idx].qty <= 0) cart.splice(idx, 1);
+  updateCartUI();
+}
+
+function addToCart(id) {
+  const pizza = pizzas.find(p => p.id === id);
+  const sizeEl = document.getElementById(`size-${id}`);
+  const size = sizeEl ? sizeEl.value : 'M';
+  const prix = pizza.prix[size];
+
+  const existing = cart.find(i => i.id === id && i.size === size);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ id, emoji: pizza.emoji, nom: pizza.nom, size, prix, qty: 1 });
+  }
+  updateCartUI();
+  showToast(`${pizza.emoji} ${pizza.nom} (${size}) ajouté au panier`, '✅');
+}
+
+function toggleCart() {
+  const overlay = document.getElementById('cartOverlay');
+  const drawer  = document.getElementById('cartDrawer');
+  overlay.classList.toggle('open');
+  drawer.classList.toggle('open');
+  document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : '';
+}
+
+/* =====================================================
+   RENDU DU MENU
+===================================================== */
+function fmt(n) { return n.toFixed(2).replace('.', ',') + ' €'; }
+
+function renderMenu(cat) {
+  const grid = document.getElementById('pizzaGrid');
+  const filtered = cat === 'all' ? pizzas : pizzas.filter(p => p.cat === cat);
+  grid.innerHTML = filtered.map(p => `
+    <div class="pizza-card fade-up visible">
+      <div class="pizza-img">
+        ${p.badge ? `<div class="pizza-badge-pos"><span class="badge ${p.badge.cls}">${p.badge.txt}</span></div>` : ''}
+        ${p.emoji}
+      </div>
+      <div class="pizza-body">
+        <div class="pizza-name">${p.nom}</div>
+        <div class="pizza-desc">${p.desc}</div>
+        <select class="size-select" id="size-${p.id}" onchange="updatePrice(${p.id})">
+          <option value="S">Petite (26cm) — ${fmt(p.prix.S)}</option>
+          <option value="M" selected>Moyenne (32cm) — ${fmt(p.prix.M)}</option>
+          <option value="L">Grande (40cm) — ${fmt(p.prix.L)}</option>
+        </select>
+        <div class="pizza-footer">
+          <div class="pizza-price" id="price-${p.id}">${fmt(p.prix.M)}</div>
+          <button class="btn btn-add" onclick="addToCart(${p.id})">
+            + Ajouter
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function updatePrice(id) {
+  const pizza = pizzas.find(p => p.id === id);
+  const sizeEl = document.getElementById(`size-${id}`);
+  const priceEl = document.getElementById(`price-${id}`);
+  if (sizeEl && priceEl) priceEl.textContent = fmt(pizza.prix[sizeEl.value]);
+}
+
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentCat = btn.dataset.cat;
+    renderMenu(currentCat);
+  });
+});
+
+/* =====================================================
+   CARTE FIDÉLITÉ
+===================================================== */
+let stamps = 7;
+function renderStamps() {
+  const grid = document.getElementById('stampGrid');
+  if (!grid) return;
+  grid.innerHTML = Array.from({ length: 10 }, (_, i) => `
+    <div class="stamp ${i < stamps ? 'filled' : ''}" onclick="clickStamp(${i})">
+      ${i < stamps ? '🍕' : '⬜'}
+    </div>
+  `).join('');
+  const pct = (stamps / 10) * 100;
+  document.getElementById('progFill').style.width = pct + '%';
+}
+
+function clickStamp(i) {
+  if (i === stamps) {
+    stamps++;
+    renderStamps();
+    if (stamps === 10) {
+      setTimeout(() => {
+        showToast('🎉 Félicitations ! Pizza offerte débloquée !', '🎁');
+        stamps = 0;
+        setTimeout(renderStamps, 2000);
+      }, 300);
+    }
+  }
+}
+
+/* =====================================================
+   COMMANDE
+===================================================== */
+function passerCommande() {
+  const prenom = document.getElementById('f-prenom').value.trim();
+  const adresse = document.getElementById('f-adresse').value.trim();
+  const tel = document.getElementById('f-tel').value.trim();
+
+  if (!prenom) { showToast('Veuillez renseigner votre prénom.', '⚠️'); return; }
+  if (!adresse) { showToast('Veuillez indiquer une adresse de livraison.', '⚠️'); return; }
+  if (!tel) { showToast('Veuillez indiquer votre numéro de téléphone.', '⚠️'); return; }
+  if (cart.length === 0) { showToast('Votre panier est vide !', '🍕'); return; }
+
+  ouvrirModal();
+}
+
+function ouvrirModal() {
+  if (cart.length === 0) {
+    showToast('Ajoutez des pizzas avant de commander !', '🍕');
+    document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+    return;
+  }
+
+  // Fermer panier si ouvert
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.body.style.overflow = '';
+
+  document.getElementById('modalOverlay').classList.add('open');
+  startCountdown();
+  cart = [];
+  updateCartUI();
+}
+
+function fermerModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+let countdownInterval;
+function startCountdown() {
+  let total = 28 * 60;
+  const el = document.getElementById('modalCountdown');
+  clearInterval(countdownInterval);
+  countdownInterval = setInterval(() => {
+    const m = String(Math.floor(total / 60)).padStart(2, '0');
+    const s = String(total % 60).padStart(2, '0');
+    if (el) el.textContent = `${m}:${s}`;
+    if (total <= 0) clearInterval(countdownInterval);
+    total--;
+  }, 1000);
+}
+
+/* =====================================================
+   CONTACT
+===================================================== */
+function envoyerMessage() {
+  const nom = document.getElementById('c-nom').value.trim();
+  const email = document.getElementById('c-email').value.trim();
+  const msg = document.getElementById('c-msg').value.trim();
+  if (!nom || !email || !msg) {
+    showToast('Veuillez remplir tous les champs.', '⚠️');
+    return;
+  }
+  showToast('Message envoyé avec succès ! On vous répond vite 🍕', '✅');
+  document.getElementById('c-nom').value = '';
+  document.getElementById('c-email').value = '';
+  document.getElementById('c-msg').value = '';
+}
+
+/* =====================================================
+   TOAST
+===================================================== */
+function showToast(msg, icon = '🍕') {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.innerHTML = `<span>${icon}</span> ${msg}`;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.classList.add('remove');
+    setTimeout(() => toast.remove(), 300);
+  }, 3200);
+}
+
+/* =====================================================
+   HEADER SCROLL
+===================================================== */
+window.addEventListener('scroll', () => {
+  const header = document.getElementById('header');
+  header.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+/* =====================================================
+   MENU MOBILE
+===================================================== */
+function toggleMobileNav() {
+  const nav = document.getElementById('mobileNav');
+  const open = nav.style.display === 'flex';
+  nav.style.display = open ? 'none' : 'flex';
+}
+
+/* =====================================================
+   SCROLL ANIMATIONS (IntersectionObserver)
+===================================================== */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+function observeAll() {
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+}
+
+/* =====================================================
+   DÉLAI LIVRAISON DYNAMIQUE
+===================================================== */
+function updateDelai() {
+  const el = document.getElementById('livreDelai');
+  if (!el) return;
+  const mins = Math.floor(Math.random() * 10) + 18;
+  el.textContent = mins + ' min';
+}
+
+/* =====================================================
+   INITIALISATION
+===================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  renderMenu('all');
+  renderStamps();
+  updateCartUI();
+  observeAll();
+  updateDelai();
+  setInterval(updateDelai, 60000);
+});
+</script>
+</body>
+</html>
